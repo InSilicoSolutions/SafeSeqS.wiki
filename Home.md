@@ -20,7 +20,7 @@ Running SafeSeqS requires (1) a set of input files in the Study Directory (2) a 
 ### Runtime parameter descriptions
 
 |  |  |  |
-| :------- | :------: | :--------------------- |
+| :------: | :------: | :--------------------- |
 | -d   | Required   | Directory containing the Study input files. |
 | -r   | Required   | Run directory. Will be created under the Study directory.   |
 | -sf   | Required   |Settings file that identifies the parameters for this run. Settings file must exist in the SafeSeqs Data Directory.   |
