@@ -21,7 +21,7 @@ Running SafeSeqS requires (1) a set of input files in the Study Directory (2) a 
 
 |  |  |  |
 | :------: | :------: | :--------------------- |
-|  -d   | Required   | Directory containing the Study input files. |
+|  '-d'   | Required   | Directory containing the Study input files. |
 |  -r   | Required   | Run directory. Will be created under the Study directory.   |
 |  -sf   | Required   |Settings file that identifies the parameters for this run. Settings file must exist in the SafeSeqs Data Directory.   |
 |  -w   | Optional   | Number of concurrent worker sub-processes to run. Default: 1  |
