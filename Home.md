@@ -21,12 +21,12 @@ Running SafeSeqS requires (1) a set of input files in the Study Directory (2) a 
 
 |  |  |  |
 | :------: | :------: | :--------------------- |
-| -d   | Required   | Directory containing the Study input files. |
-| -r   | Required   | Run directory. Will be created under the Study directory.   |
-| -sf   | Required   |Settings file that identifies the parameters for this run. Settings file must exist in the SafeSeqs Data Directory.   |
-| -w   | Optional   | Number of concurrent worker sub-processes to run. Default: 1  |
-| -s   | Optional   | Start Stepname. Used when re-starting partially completed run. Processing will begin at the named step.   |
-| -e   | Optional   | End Stepname. Used when a partial run is desired. Processing will end before the named step.   |
+|  -d   | Required   | Directory containing the Study input files. |
+|  -r   | Required   | Run directory. Will be created under the Study directory.   |
+|  -sf   | Required   |Settings file that identifies the parameters for this run. Settings file must exist in the SafeSeqs Data Directory.   |
+|  -w   | Optional   | Number of concurrent worker sub-processes to run. Default: 1  |
+|  -s   | Optional   | Start Stepname. Used when re-starting partially completed run. Processing will begin at the named step.   |
+|  -e   | Optional   | End Stepname. Used when a partial run is desired. Processing will end before the named step.   |
 
 Example assuming input files are in a directory called C:\SAFESEQS\input. The results should be stored in the sub-directory \Nov09 under the C:\SAFESEQS\input directory. The file SettingsTemplate.json should exist in the SafeSeqS Project Data directory and will be used to determine the run time settings. Up to 6 sub-processes may be run concurrently.
 
