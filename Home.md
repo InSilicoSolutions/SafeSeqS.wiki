@@ -37,10 +37,10 @@ Example assuming input files are in a directory called C:\SAFESEQS\input. The re
 
  {"reads_pattern" :   "",
   "barcodes_pattern" : "",
-  "reads_files" : ["fastq file 1 (just file name - must be in Study Directory", "fastq file 2", ... ],
-  "barcodes_files" : ["barcode file 1", "barcode file 2", ...],
-  "barcodemap" : "well barcode association file",
-  "ascii_adj" : 33}
+   "reads_files" : ["fastq file 1 (just file name - must be in Study Directory", "fastq file 2", ... ],
+   "barcodes_files" : ["barcode file 1", "barcode file 2", ...],
+   "barcodemap" : "well barcode association file",
+   "ascii_adj" : 33}
 
 2. Study Data Fastq Files - One or more sets of reads and barcode files.
 3. barcodemap.txt - Tab delimited file containing mapping of samples to barcodes and primer sets. BarcodeMapRecord format 'barcodeNumber', 'barcode', 'wbcPlateNumber', 'template', 'purpose', 'gEsWellOrTotalULUsed', 'mutOrTotalGEsWell', 'ampMatchName', 'row', 'col'.
