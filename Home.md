@@ -11,7 +11,6 @@ are not already installed.
 
 * scipy
 * pywin32 (on Windows machines)
-* resource (on Linux machines)
 
 ## Quick Start
 
@@ -34,14 +33,24 @@ Example assuming input files are in a directory called C:\SAFESEQS\input. The re
 
 ### Required Input Files in the Study Directory
 
-1. safeseqs.json file identifying the Fastq input files, the barcodemap filename, and the ascii adjustment being used
-2. Study Data Fastq Files - one or more sets of reads and barcode files
-3. barcodemap.txt file containing mapping of samples to barcodes and primer sets
-4. primers.txt file containing primers for the study
+1. safeseqs.json - File identifying the Fastq input files, the barcodemap filename, and the ascii adjustment being used in the study data. Format of the file is:
+
+ {"reads_pattern" :   "",
+  "barcodes_pattern" : "",
+  "reads_files" : ["fastq file 1 (just file name - must be in Study Directory", "fastq file 2", ... ],
+  "barcodes_files" : ["barcode file 1", "barcode file 2", ...],
+  "barcodemap" : "well barcode association file",
+  "ascii_adj" : 33}
+
+2. Study Data Fastq Files - One or more sets of reads and barcode files.
+3. barcodemap.txt - Tab delimited file containing mapping of samples to barcodes and primer sets. BarcodeMapRecord format 'barcodeNumber', 'barcode', 'wbcPlateNumber', 'template', 'purpose', 'gEsWellOrTotalULUsed', 'mutOrTotalGEsWell', 'ampMatchName', 'row', 'col'.
+4. primers.txt - Tab delimited file containing primers for the study. PrimerRecord format 'ampMatchName', 'gene', 'read1', 'read2', 'ampSeq', 'target_len', 'chrom', 'readStrand', 'hg19_start', 'hg19_end'.
+
+
 
 ### Parameters in Settings File
 
-A SettingsTemplate.json is delivered with the package. It is located in the Study Data Directory. It can be cloned and modified to create different run scenarios.
+Parameters in the settings file control decision making during processing runs. A SettingsTemplate.json is delivered with the package. It is located in the Study Data Directory. It can be cloned and modified to create different run scenarios.
 
 |  |  |  |
 | :------- | :------: | :--------------------- |
