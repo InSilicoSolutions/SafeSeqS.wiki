@@ -39,7 +39,8 @@ Example assuming input files are in a directory called C:\SAFESEQS\input. The re
   "barcodes_pattern" : "",
    "reads_files" : ["fastq file 1 (just file name - must be in Study Directory", "fastq file 2", ... ],
    "barcodes_files" : ["barcode file 1", "barcode file 2", ...],
-   "barcodemap" : "well barcode association file",
+   "barcodemap" : "well barcode association filename",
+   "uidlength" : 14,
    "ascii_adj" : 33}
 
 2. Study Data Fastq Files - One or more sets of reads and barcode files.
@@ -54,7 +55,7 @@ Parameters in the settings file control decision making during processing runs. 
 
 |  |  |  |
 | :------- | :------: | :--------------------- |
-| uidlength   | Required   | Length of the UID in the study data. |
+| fh_limit   | Required   | File handle limit for system. Example 2048 |
 | max_mismatches_for_used_reads   | Required   | Integer. Example 3   |
 | max_indels_for_used_reads   | Required   |  Integer. Example 1  |
 | max_amp_per_UID_family   | Required   |  Integer. Example 1  |
@@ -65,6 +66,7 @@ Parameters in the settings file control decision making during processing runs. 
 | default_sbs_rate   | Required   |  Float. Example .001  |
 | mark_UIDs_with_Ns_UnUsable   | Optional   | Valid Values: Yes or No  Default: No   |
 | perform_opt_dup_removal   | Optional   | Valid Values: Yes or No  Default: No   |
+| opt_dup_distance   | Required with peform_opt_dup_removal   | Integer. Example 5000   |
 | load_bad_bc   | Optional   | Valid Values: Yes or No  Default: No  |
 | load_not_used_bc   | Optional   | Valid Values: Yes or No  Default: No  |
 | save_merge   | Optional   | Valid Values: Yes or No  Default: No  |
