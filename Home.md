@@ -69,7 +69,7 @@ A settings file must be identified at run time with the -sf argument. Parameters
 2. dbSNP.txt - Tab delimited file containing dbSNP values for known single base pair mutations. An empty file is delivered with the package.
 
 
-## Parameters and Input
+## Input and Parameters
 ### safeseqs.json  Study File
 Contains information about the study data. It identifies the FASTQ input files, the well barcode association file, the UID length being used in the study data, and the ascii adjustment being used in the study data. Format of the file is:
 
