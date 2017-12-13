@@ -10,7 +10,6 @@ are not already installed.
 **Required packages:**
 
 * scipy
-* pywin32 (on Windows machines)
 
 ## Quick Start
 
