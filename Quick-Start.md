@@ -1,4 +1,3 @@
-## Quick Start
 
 SafeSeqS accepts the following list of run time parameters and requires (1) a set of input files in the Study Directory (2) a settings JSON file identifying study parameters in the Study Data Directory.
 
