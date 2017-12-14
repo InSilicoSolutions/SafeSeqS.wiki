@@ -1,6 +1,10 @@
+## Files that must be in the Study Directory (-d directory)
+
+### Study Data
+Study Data FASTQ Files - One or more pairs of reads and barcode files. Files must be in the Study Directory. Both FASTQ and compressed FASTQ.gz formats are supported. 
 
 ### safeseqs.json  Study File
-Contains information about the study data. It identifies the FASTQ input files, the well barcode association file, the UID length being used in the study data, and the ascii adjustment being used in the study data. Format of the file is:
+This is a json formatted file that contains information about the study data. It identifies the FASTQ input files, the well barcode to sample association file, the UID length being used in the study data, and the ready quality score ascii value offset being used in the study data. Format of the file is:
 
     { "reads_files" : ["studydata_R1_001.fastq.gz", "studydata_R1_002.fastq.gz", ... ],
       "barcodes_files" : ["studydata_I1_001.fastq.gz", "studydata_I1_002.fastq.gz", ...],
@@ -10,15 +14,16 @@ Contains information about the study data. It identifies the FASTQ input files, 
       "uidlength" : 14,
       "ascii_adj" : 33}
 
-UID Length is used to separate the UID from the beginning of the Read Sequence in the reads file.
+NOTE: the pattern and files parameters are mutually exclusive.  You may specify the exact files in
+the read_files and barcode_files list.  Matching barcode and read files must be in the same relative position 
+in the lists.  Alternately you may specify a pattern - string fragment - that identifies all the read files and a pattern that identifies barcode files like "\_R1\_" and "\_I1\_". 
 
-ASCII Adjustment is used to convert the ASCII representation of the quality score from the reads file to its integer form.
+UID Length is used to separate the safeseqs UID from the beginning of the Read Sequence in the reads file.
 
-### Study Data
-Study Data FASTQ Files - One or more sets of reads and barcode files. Files must be in the Study Directory. Both FASTQ and FASTQ.gz formats are supported. There must be a _barcodes_ file for each _reads_ file. Files can be identified by providing a list of file names in the 'reads_files' and 'barcodes_files' parameters. Files can alternatively be identified by providing a text pattern that is unique to the filenames in the 'reads_pattern' and the 'barcodes_pattern' parameters. To facilitate proper pairing of input files, the patterns provided should be the only difference in the file names. The safeseqs controller will gather all FASTQ files with that pattern in the filename from the Study Directory.
+ASCII Adj is the offset of the ascii value used to interpret ready quality flags.  This is generally 33.
 
 ### Barcode Map File
-The barcode map file links barcodes in the study data to samples. It also identifies the primers sets being used in the alignment step. The format is tab delimited with the following columns:
+The barcode to map file links barcodes in the study data to samples. The format is tab delimited with the following columns:
 
      barcodeNumber - unique number for barcode
      barcode - barcode identifier (valid values contain A,C,G,T)
@@ -32,7 +37,7 @@ The barcode map file links barcodes in the study data to samples. It also identi
      col - 
 
 ### Primers File
-The primers file identifies the primers to be searched in the alignment process.
+The primers file is the complete list of primers used for any of the samples.  The primer list will be used in the alignment process to identify target sequences.
 
      ampMatchName - primer name
      gene - gene being targetted
@@ -45,7 +50,10 @@ The primers file identifies the primers to be searched in the alignment process.
      hg19_start - starting position on the chromosome for this primer sequence
      hg19_end - - ending position on the chromosome for this primer sequence
 
-### Configuration Settings Parameters
+
+## Files installed with the software in the safeseqs/data directory
+
+### settings.json file - Configuration Settings Parameters
 Parameters in the settings file control decision making during processing runs. Multiple versions can be generated to create different run scenarios. Format of the file is:
 
      { "max_mismatches_for_used_reads" : 3,
@@ -92,3 +100,6 @@ Parameters in the settings file control decision making during processing runs. 
 
 **load_not_used_bc** drives whether barcodes that exist in the barcode map file BUT do not belong to a sample in the study should be processed. These records usually indicate errors. Loading records with errors is not recommended. These records will not be eligible for Super Mutant calculations because they do not match a recognized barcode/sample combination. Processing them will slow down performance.
 
+### dbSNP Reference Data
+
+### COSMIC Reference Data
