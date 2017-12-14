@@ -5,31 +5,31 @@ SafeSeqS accepts the following list of run time parameters and requires (1) a se
 
 |  |  |  |
 | :------: | :------: | :--------------------- |
-|  -d   | Required   | Directory containing the Study input files. |
-|  -r   | Required   | Run directory. Will be created under the Study directory.   |
-|  -sf   | Required   |Settings file that identifies the parameters for this run. Settings file must exist in the SafeSeqs Data Directory.   |
-|  -w   | Optional   | Number of concurrent worker sub-processes to run. Default: 1  |
+|  -d   | Required   | Full path to the Study Directory containing the input fastq files. |
+|  -r   | Required   | Results directory. This directory will contain all result files and will be created in the Study Directory.   |
+|  -sf   | Required   |Settings file that with the safeseqs configuration parameters. Settings file must exist in the 'data' folder in the directory where safeseqs is installed. (usually python site_packages directory).   |
+|  -w   | Optional   | Number of concurrent processes to run to speed up processing (usually set to number of cores on the machine). Default: 1  |
 |  -s   | Optional   | Start Stepname. Used when re-starting partially completed run. Processing will begin at the named step.   |
 |  -e   | Optional   | End Stepname. Used when a partial run is desired. Processing will end before the named step.   |
 
 **Example:**
-`python -m safeseqs_controller -d C:\labName\studyName -r runName -sf SettingsTemplate.json `
+`python -m safeseqs_controller -d C:\labName\studyName -r run121217 -sf SettingsTemplate.json `
 
 ### Required Input Files in the Study Directory
-An example of each file is provided in the \example sub-directory.
+An example of each file is provided in the \example sub-directory where safeseqs is installed.
 
-1. safeseqs.json - Contains information about the study data. It identifies the FASTQ input files, the well barcode association filename, the UID length being used in the study data, and the ascii adjustment being used in the study data. 
+1. safeseqs.json - There must be a "safeseqs.json" file in the Study Directory identified by the -d option.  It contains information about the study data including the paired read/barcode FASTQ files, the well barcode to sample association file, the UID length being used in the study data, and the ascii offset for read quality flags. 
 
-2. Study Data FASTQ Files - One or more sets of reads and barcode files - must be in the Study Directory. Both FASTQ and FASTQ.gz are supported. 
+2. Study Data FASTQ Files - One or more pairs of reads and barcode files - must be in the Study Directory. Both FASTQ and compressed FASTQ.gz are supported. 
 
 3. barcodemap.txt - Tab delimited file containing mapping of samples to barcodes and primer sets. 
 
 4. primers.txt - Tab delimited file containing primers for the study. 
 
 
-### Settings File in the Study Data Directory
+### Settings File in the safeseqs/data Directory
 
-A settings file must be identified at run time with the -sf argument. Parameters in the settings file control decision making during processing runs. A SettingsTemplate.json is delivered with the package. It is located in the Study Data Directory. It can be cloned and modified to create different run scenarios.
+A settings file must be identified at run time with the -sf argument. Parameters in the settings file control decision making during processing runs. A SettingsTemplate.json is delivered with the package.  It can be copied and modified to create different run settings profiles.
 
 |  |  |  |
 | :------- | :------: | :--------------------- |
@@ -48,9 +48,9 @@ A settings file must be identified at run time with the -sf argument. Parameters
 | load_bad_bc   | Optional   | Valid Values: Yes or No  Default: No  |
 | load_not_used_bc   | Optional   | Valid Values: Yes or No  Default: No  |
 
-### Optional Reference Data Files in the Study Data Directory
+### Optional Reference Data Files in the safeseqs/data directory
 
-1. COSMIC.txt - Tab delimited file containing COSMIC values for known single base pair mutations. An empty file is delivered with the package.  
-2. dbSNP.txt - Tab delimited file containing dbSNP values for known single base pair mutations. An empty file is delivered with the package.
+1. COSMIC.txt - Tab delimited file containing known COSMIC single base pair mutations. An empty file with appropriate file headers is delivered with the package.    
+2. dbSNP.txt - Tab delimited file containing dbSNP single base pair mutations. An empty file with appropriate file headers is delivered with the package.  This is used to allow for expected variants when calculating mismatches.
 
 
