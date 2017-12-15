@@ -13,7 +13,7 @@ SafeSeqS accepts the following list of run time parameters and requires (1) a se
 |  -e   | Optional   | End Stepname. Used when a partial run is desired. Processing will end before the named step.   |
 
 **Example:**
-`python -m safeseqs_controller -d C:\labName\studyName -r run121217 -sf SettingsTemplate.json `
+`python -m safeseqs_controller -d C:\labName\studyName -r run121217 -sf mySettings.json `
 
 ### Required Input Files in the Study Directory
 An example of each file is provided in the \example sub-directory where safeseqs is installed.
