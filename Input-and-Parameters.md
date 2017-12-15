@@ -94,7 +94,7 @@ Parameters in the settings file control decision making during processing runs. 
 
 **opt_dup_distance** is used to determine the distance required between reads. Reads that are closer will be considered optical duplicates and disregarded before Super Mutant calculations.
 
-**fh_limit** is used to control the number of open file handles allowed by python. It should be set larger than the number of barcode being used by the study.
+**fh_limit** is used to control the number of open file handles allowed by python. It should be set larger than the number of barcodes being used by the study.
 
 **load_bad_bc** drives whether barcodes that do not exist in the barcode map file should be processed. These records usually indicate errors. Loading records with errors is not recommended. These records will not be eligible for Super Mutant calculations because they do not match a recognized barcode/sample combination. Processing them will slow down performance.
 
