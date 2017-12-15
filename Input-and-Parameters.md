@@ -59,7 +59,7 @@ Parameters in the settings file control decision making during processing runs. 
      { "max_mismatches_for_used_reads" : 3,
        "max_indels_for_used_reads" : 1,
        "mark_UIDs_with_Ns_UnUsable" : "yes",
-       "perform_opt_dup_removal" : "yes",
+       "perform_opt_dup_removal" : "no",
        "opt_dup_distance" : 5000,
        "max_amp_per_UID_family" : 1,
        "min_good_reads_usable_family" : 2,
@@ -69,7 +69,7 @@ Parameters in the settings file control decision making during processing runs. 
        "default_sbs_rate" : 0.001,
        "fh_limit" : 2048,
        "load_bad_bc" : "no",
-       "load_not_used_bc" : "yes",
+       "load_not_used_bc" : "no",
 }
 
 **max_mismatches_for_used_reads** is used to set the maximum allowable SBS mismatches a read sequence can contain and still be considered a good read for Super Mutant consideration.
