@@ -43,7 +43,7 @@ The primers file is the complete list of primers used for any of the samples.  T
      gene - gene being targetted
      read1 - forward primer sequence
      read2 - reverse primer sequence
-     ampSeq - target sequence
+     ampSeq - amplicon sequence
      target_len - target sequence length
      chrom - chromosome being targetted
      readStrand - indicator for fowwrd or reverse primer
