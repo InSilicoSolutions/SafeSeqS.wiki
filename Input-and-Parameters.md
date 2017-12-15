@@ -46,7 +46,7 @@ The primers file is the complete list of primers used for any of the samples.  T
      ampSeq - amplicon sequence
      target_len - target sequence length
      chrom - chromosome being targetted
-     readStrand - indicator for fowwrd or reverse primer
+     readStrand - indicator for forward or reverse primer
      hg19_start - starting position on the chromosome for this primer sequence
      hg19_end - - ending position on the chromosome for this primer sequence
 
