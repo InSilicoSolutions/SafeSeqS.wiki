@@ -13,7 +13,20 @@ SafeSeqS accepts the following list of run time parameters and requires (1) a se
 |  -e   | Optional   | End Stepname. Used when a partial run is desired. Processing will end before the named step.   |
 
 **Example:**
-`python -m safeseqs_controller -d C:\labName\studyName -r run121217 `
+`python -m safeseqs.safeseqs_controller -d C:\labName\studyName -r run121217 `
+
+The safeseqs controller breaks down processing into multiple steps. The controller records checkpoints as it completes steps and will begin processing after the last successful checkpoint if restarted. The user may start and stop the process on any specific step. This can be useful if new optional reference data becomes available or different configuration parameters are desired.
+
+split - Reads all fastq input files and splits the reads by barcode. A separate .reads file is then created for each barcode. This step is time consuming and only needs to be performed once.
+
+unique - Processes each barcode's .reads file separately. It identifies unique reads for the barcode to reduce workload on the downstream processes. It also associates unique reads with their UID family.
+
+align - 
+optdup
+uidstats
+supermutant
+wellsupermutant
+samplesupermutant
 
 ### Required Input Files in the Study Directory
 An example of each file is provided in the \example sub-directory where safeseqs is installed.
