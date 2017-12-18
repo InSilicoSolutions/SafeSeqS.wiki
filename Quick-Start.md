@@ -15,18 +15,24 @@ SafeSeqS accepts the following list of run time parameters and requires (1) a se
 **Example:**
 `python -m safeseqs.safeseqs_controller -d C:\labName\studyName -r run121217 `
 
-The safeseqs controller breaks down processing into multiple steps. The controller records checkpoints as it completes steps and will begin processing after the last successful checkpoint if restarted. The user may start and stop the process on any specific step. This can be useful if new optional reference data becomes available or different configuration parameters are desired.
+### Controller Processing
+The safeseqs controller breaks down processing into multiple steps. The controller records checkpoints as it completes steps and upon restart, will begin processing after the last successful checkpoint. The user may override the checkpoint starting position using the optional '-s' run time parameter and specifying the desired starting step listed below. Users may also specify an end step using the '-e' paramter at run time. The controller will stop processing before peforming that end step. Controlling the start and stop points can be useful if new optional reference data becomes available or different configuration parameters are desired.
 
 split - Reads all fastq input files and splits the reads by barcode. A separate .reads file is then created for each barcode. This step is time consuming and only needs to be performed once.
 
-unique - Processes each barcode's .reads file separately. It identifies unique reads for the barcode to reduce workload on the downstream processes. It also associates unique reads with their UID family.
+unique - Processes each barcode's .reads file separately. It identifies unique reads for the barcode to reduce workload for the downstream processes. It also associates unique reads with their UID family.
 
-align - 
-optdup
-uidstats
-supermutant
-wellsupermutant
-samplesupermutant
+align - Compares the test sequence in the read sequence to the target sequence in the primer. It identifies and records any changes.
+
+optdup - Optional step to determine if any read records in the original input were optical duplicate and should be ignored.
+
+uidstats -  Collects alignment statistics on the UID families to begin assessing whether changes in its reads should be considered supermutants.
+
+supermutant - Collects potential super mutant changes for UIDs that fall within configuration parameter settings.
+
+wellsupermutant - Aggregates potential super mutants by well family and evaluates tabulations based on configuration parameter settings.
+  
+samplesupermutant - Aggregates statistics for super mutant changes by Sample Name. 
 
 ### Required Input Files in the Study Directory
 An example of each file is provided in the \example sub-directory where safeseqs is installed.
