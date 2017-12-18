@@ -70,28 +70,76 @@ An example of each file is provided in the \data sub-directory where safeseqs is
 2. dbSNP.txt - Tab delimited file containing dbSNP single base pair mutations.  This is used to allow for expected variants when calculating mismatches.
 
 ### Results
-The safeseqs process identifies super mutants by sample. 
+The safeseqs process identifies super mutants by sample. The controller will create a \superMutants subdirectory under the \Study Directory\Results Directory as specified in the run time parameters. A file will be created in this subdirectory for each sample in the barcodemap.file provided. The format of the output file is as follows:
 
 |  |  | 
 | :------- | :--------------------- |
 | Template   | -   |
-
-'Template', 'Purpose', 'GEsWellOrTotalULUsed', 'WellAmpMatchName', 'PrimerAmpMatchName', 'SampleWells', \
-                               'SampleWellsPositiveForAmplimer', 'SumTotalUIDsForAmplimer', 'SumGoodReadsForAmplimer', 'MinTotalUIDsForAmplimerPerWell', \
-                               'AverageTotalUIDsForAmplimerPerWell', 'MaxTotalUIDsForAmplimerPerWell', 'MinSumGoodReadsForAmplimerPerWell', 'AverageSumGoodReadsForAmplimerPerWell', \
-                               'MaxSumGoodReadsForAmplimerPerWell', 'Chrom', 'Position', 'MutType', 'BaseFrom', 'BaseTo', 'MutantWellCount', \
-                               'MutantDistinctUidCount', 'SumMutReadCounts', 'SumFamilyGoodReadCountFromMutantFamilies', 'MinMutantDistinctUidCountPerWell', \
-                               'AverageMutantDistinctUidCountPerWell', 'MaxMutantDistinctUidCountPerWell', 'MinMutCount', 'AverageMutCount', 'MaxMutCount', \
-                               'MinGoodReadCountInMutantWells', 'AverageFamilyGoodReadCountInMutantWells', 'MaxFamilyGoodReadCountInMutantWells', \
-                               'MinMismatchCountInMutantReads', 'AverageMismatchCountInMutantReads', 'MaxMismatchCountInMutantReads', \
-                               'MinCorrectedMismatchCountInMutantReads', 'AverageCorrectedMismatchCountInMutantReads', 'MaxCorrectedMismatchCountInMutantReads', \
-                               'MinIndelCountInMutantReads', 'AverageIndelCountInMutantReadsInMutantReads', 'MaxIndelCountInMutantReadsInMutantReads', \
-                               'MinInsertedBasesInMutantReads', 'AverageInsertedBasesInMutantReads', 'MaxInsertedBasesInMutantReads', \
-                               'MinDeletedBasesInMutantReads', 'AverageDeletedBasesInMutantReads', 'MaxDeletedBasesInMutantReads', \
-                               'MinQualityScoreForMutation', 'AverageQualityScoreForMutation', 'MaxQualityScoreForMutation', \
-                               'Min%MutantByAllReadsByWellInMutantWells', 'Average%MutantByAllReadsByWellInMutantWells', 'Max%MutantByAllReadsByWellInMutantWells', \
-                               'Min%MutantByUidFAmiliesByWellInMutantWells', 'Average%MutantByUidFAmiliesByWellInMutantWells', 'Max%MutantByUidFAmiliesByWellInMutantWells', \
-                               'MinSumGoodReadsByWellInMutantWells', 'AverageSumGoodReadsByWellInMutantWells', 'MaxSumGoodReadsByWellInMutantWells', \
-                               'MinTotalUIDsByWellInMutantWells', 'AverageTotalUIDsByWellInMutantWells', 'MaxTotalUIDsByWellInMutantWells', \
-                               'SumGoodReadsFromMutantWells', 'TotalUIDsFromMutantWells', '%WellsWithMutation', '%MutantByAllReads', '%MutantByUidFAmilies', '%BackgroundRate']) + '\n')
+| Purpose   | -   |
+| GEsWellOrTotalULUsed   | -   |
+| WellAmpMatchName   | -   |
+| PrimerAmpMatchName   | -   |
+| SampleWells   | -   |
+| SampleWellsPositiveForAmplimer   | -   |
+| SumTotalUIDsForAmplimer   | -   |
+| SumGoodReadsForAmplimer   | -   |
+| MinTotalUIDsForAmplimerPerWell  | -   |
+| AverageTotalUIDsForAmplimerPerWell   | -   |
+| MaxTotalUIDsForAmplimerPerWell   | -   |
+| MinSumGoodReadsForAmplimerPerWell   | -   |
+| AverageSumGoodReadsForAmplimerPerWell'   | -   |
+| MaxSumGoodReadsForAmplimerPerWell   | -   |
+| Chrom   | -   |
+| MutType   | -   |
+| BaseFrom   | -   |
+| BaseTo   | -   |
+| MutantWellCount   | -   |
+| MutantDistinctUidCount   | -   |
+| SumMutReadCounts   | -   |
+| SumFamilyGoodReadCountFromMutantFamilies   | -   |
+| MinMutantDistinctUidCountPerWell   | -   |
+| AverageMutantDistinctUidCountPerWell   | -   |
+| MaxMutantDistinctUidCountPerWell   | -   |
+| MinMutCount   | -   |
+| AverageMutCount   | -   |
+| MaxMutCount   | -   |
+| MinGoodReadCountInMutantWells   | -   |
+| AverageFamilyGoodReadCountInMutantWells   | -   |
+| MaxFamilyGoodReadCountInMutantWells   | -   |
+| MinMismatchCountInMutantReads   | -   |
+| AverageMismatchCountInMutantReads   | -   |
+| MaxMismatchCountInMutantReads   | -   |
+| MinCorrectedMismatchCountInMutantReads   | -   |
+| AverageCorrectedMismatchCountInMutantReads   | -   |
+| MaxCorrectedMismatchCountInMutantReads   | -   |
+| MinIndelCountInMutantReads   | -   |
+| AverageIndelCountInMutantReadsInMutantReads   | -   |
+| MaxIndelCountInMutantReadsInMutantReads   | -   |
+| MinInsertedBasesInMutantReads   | -   |
+| AverageInsertedBasesInMutantReads   | -   |
+| MaxInsertedBasesInMutantReads   | -   |
+| MinDeletedBasesInMutantReads   | -   |
+| AverageDeletedBasesInMutantReads   | -   |
+| MaxDeletedBasesInMutantReads   | -   |
+| MinQualityScoreForMutation   | -   |
+| AverageQualityScoreForMutation   | -   |
+| MaxQualityScoreForMutation   | -   |
+| Min%MutantByAllReadsByWellInMutantWells   | -   |
+| Average%MutantByAllReadsByWellInMutantWells   | -   |
+| Max%MutantByAllReadsByWellInMutantWells   | -   |
+| Min%MutantByUidFAmiliesByWellInMutantWells   | -   |
+| Average%MutantByUidFAmiliesByWellInMutantWells   | -   |
+| Max%MutantByUidFAmiliesByWellInMutantWells   | -   |
+| MinSumGoodReadsByWellInMutantWells   | -   |
+| AverageSumGoodReadsByWellInMutantWells   | -   |
+| MaxSumGoodReadsByWellInMutantWells   | -   |
+| MinTotalUIDsByWellInMutantWells   | -   |
+| AverageTotalUIDsByWellInMutantWells   | -   |
+| MaxTotalUIDsByWellInMutantWells   | -   |
+| SumGoodReadsFromMutantWells   | -   |
+| TotalUIDsFromMutantWells   | -   |
+| %WellsWithMutation   | -   |
+| %MutantByAllReads   | -   |
+| %MutantByUidFAmilies   | -   |
+| %BackgroundRate   | -   |
 
