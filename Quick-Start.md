@@ -1,5 +1,5 @@
 
-SafeSeqS accepts the following list of run time parameters and requires (1) a set of input files in the Study Directory (2) a settings JSON file identifying study parameters in the Study Data Directory.
+SafeSeqS accepts the following list of run time parameters and requires (1) a set of input files in the Study Directory (2) a results directory.
 
 ### Run Time Parameter Descriptions
 
@@ -7,7 +7,7 @@ SafeSeqS accepts the following list of run time parameters and requires (1) a se
 | :------: | :------: | :--------------------- |
 |  -d   | Required   | Full path to the Study Directory containing the input fastq files. |
 |  -r   | Required   | Results directory. This directory will contain all result files and will be created in the Study Directory.   |
-|  -sf   | Optional   |Settings file with the safeseqs configuration parameters. Settings file must exist in safeseqs\data folder in the directory where safeseqs is installed. (usually python site_packages directory). A default file settings.json is delivered with the package. If different configuration scenarios are desired, it is recommended that multiple settings files be created and the desired file be passed in with this parameter at run time.  |
+|  -sf   | Optional   |Settings file with the safeseqs configuration parameters. The settings file must exist in safeseqs\data folder in the directory where safeseqs is installed. (usually python site_packages directory). A default file settings.json is delivered with the package. If different configuration scenarios are desired, it is recommended that multiple settings files be created and the desired file be passed in with this parameter at run time.  |
 |  -w   | Optional   | Number of concurrent processes to run to speed up processing (usually set to number of cores on the machine). Default: 1  |
 |  -s   | Optional   | Start Stepname. Used when re-starting partially completed run. Processing will begin at the named step.   |
 |  -e   | Optional   | End Stepname. Used when a partial run is desired. Processing will end before the named step.   |
