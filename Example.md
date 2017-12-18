@@ -1,4 +1,8 @@
 
-Example assuming input files are in a directory called C:\labName\studyName. The results should be stored in the sub-directory \runName under the C:\labName\studyName directory.  Up to 6 sub-processes may be run concurrently.
+The safeseqs package comes with example data in the safeseqs/example folder in the directory where safeseqs is installed (usually in lib\site-packages where Python is installed).  
 
-`python -m safeseqs_controller -d C:\labName\studyName -r runName -w 6 `
+To run the example program:
+
+`python -m safeseqs_controller -d <python site-packages directory>\safeseqs\example -r results -w 2 `
+
+After the controller runs all processing steps, the results will be in ..\safeseqs\example\results.
