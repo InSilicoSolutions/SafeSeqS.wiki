@@ -102,4 +102,16 @@ Parameters in the settings file control decision making during processing runs. 
 
 ### dbSNP Reference Data
 
+Tab delimited file containing dbSNP single base pair mutations. This is used to allow for expected variants when calculating mismatches.  The first line of the file is a header.
+
+The columns in the dbSNP file must be:
+
+chrom	Position	BaseFrom	BaseTo	SNP
+
 ### COSMIC Reference Data
+
+Tab delimited file containing known COSMIC single base pair mutations.  The first line of the file is a header.
+
+The columns in the COSMIC file must be:
+
+chrom	Position	BaseFrom	BaseTo	SomaticCount
