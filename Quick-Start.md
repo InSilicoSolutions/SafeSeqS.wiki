@@ -29,7 +29,7 @@ An example of each file is provided in the \example sub-directory where safeseqs
 
 ### Settings File in the safeseqs/data Directory
 
-A settings file must be identified at run time with the -sf argument. Parameters in the settings file control decision making during processing runs. A settings.json is delivered with the package.  It can be copied and modified to create different run settings profiles.
+There is a setting file, settings.json, in the safeseqs/data directory where safeseqs is installed.  Settings can be changed in this file and will be used the next time safeseqs is run.  If you would like to have multiple settings files for different types of processing runs, the settings files must be in the safeseqs/data directory and are selected when running safeseqs with the -sf command line option.  
 
 |  |  |  |
 | :------- | :------: | :--------------------- |
