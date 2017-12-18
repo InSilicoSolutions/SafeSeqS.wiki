@@ -19,7 +19,7 @@ SafeSeqS accepts the following list of run time parameters and requires (1) a se
 The safeseqs controller breaks down processing into multiple steps. The controller records checkpoints as it completes steps and upon restart, will begin processing after the last successful checkpoint. The user may override the checkpoint starting position using the optional '-s' run time parameter and specifying the desired starting step listed below. Users may also specify an end step using the '-e' paramter at run time. The controller will stop processing before peforming that end step. Controlling the start and stop points can be useful if new optional reference data becomes available or different configuration parameters are desired.
 
 |  |  |
-| :Step Name: | :--------------------- |
+| :---------: | :--------------------- |
 |  split   | Reads all fastq input files and splits the reads by barcode. A separate .reads file is then created for each barcode. This step is time consuming and only needs to be performed once. |
 | unique | Processes each barcode's .reads file separately. It identifies unique reads for the barcode to reduce workload for the downstream processes. It also associates unique reads with their UID family. |
 | align | Compares the test sequence in the read sequence to the target sequence in the primer. It identifies and records any changes. |
